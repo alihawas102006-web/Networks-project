@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- dashboard.html  (Student 3)  -  live server metrics, open on the laptop during the demo -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Server metrics</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="dash">
+    <h1>Server metrics</h1>
+    <p class="muted">Updates every second (no reload). <span id="updated"></span></p>
+
+    <div class="cards">
+      <div class="metric"><div class="label">Active connections</div><div class="value" id="m-active">-</div><div class="muted small" id="m-proto"></div></div>
+      <div class="metric"><div class="label">Messages / sec (last 5 s)</div><div class="value" id="m-mps">-</div></div>
+      <div class="metric"><div class="label">Bytes in / sec</div><div class="value" id="m-bin">-</div></div>
+      <div class="metric"><div class="label">Bytes out / sec</div><div class="value" id="m-bout">-</div></div>
+      <div class="metric"><div class="label">Avg RTT send -&gt; ack (phones)</div><div class="value" id="m-rtt">-</div></div>
+      <div class="metric"><div class="label">Avg server processing</div><div class="value" id="m-proc">-</div></div>
+      <div class="metric"><div class="label">Total messages</div><div class="value" id="m-total">-</div><div class="muted small" id="m-total-proto"></div></div>
+      <div class="metric"><div class="label">Uptime</div><div class="value" id="m-up">-</div></div>
+    </div>
+
+    <h3>Messages / sec - last 60 s</h3>
+    <div class="spark" id="spark"></div>
+
+    <h3>Online users</h3>
+    <table><tbody id="online"></tbody></table>
+  </div>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
