@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- index.html  (Student 4)  -  main chat page -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Chat</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app" class="app show-list">
+
+    <!-- Left side: list of chats (users + groups) -->
+    <aside class="sidebar">
+      <header class="bar">
+        <div class="who">
+          <strong id="me"></strong>
+          <span id="protocolBadge" class="badge"></span>
+        </div>
+        <span id="status" class="status">connecting</span>
+        <button id="logoutBtn" class="ghost" title="Log out">Log out</button>
+      </header>
+
+      <div class="sidebar-actions">
+        <button id="newGroupBtn" class="secondary">+ New group</button>
+      </div>
+
+      <ul id="chatList" class="chat-list"></ul>
+
+      <footer class="sidebar-footer">
+        <span id="rtt">RTT: -</span>
+      </footer>
+    </aside>
+
+    <!-- Right side: the selected chat -->
+    <main class="chat">
+      <header class="bar">
+        <button id="backBtn" class="ghost back" aria-label="Back">&#8249;</button>
+        <div class="chat-title">
+          <strong id="chatTitle">Select a chat</strong>
+          <span id="chatSubtitle" class="muted small"></span>
+        </div>
+        <label id="encWrap" class="enc" title="End-to-end encryption">
+          <input type="checkbox" id="encToggle" /> Encrypt
+        </label>
+      </header>
+
+      <div id="log" class="log"></div>
+
+      <form id="composer" class="composer">
+        <textarea id="input" rows="1" placeholder="Message" disabled></textarea>
+        <button id="sendBtn" type="submit" disabled>Send</button>
+      </form>
+    </main>
+  </div>
+
+  <!-- "New group" dialog (groupsUi.js) -->
+  <dialog id="groupDialog" class="card">
+    <form id="groupForm" method="dialog">
+      <h2>New group</h2>
+      <label>Group name <input id="groupName" required maxlength="40" /></label>
+      <p class="muted small">Pick at least 2 other members:</p>
+      <div id="groupMembers" class="member-list"></div>
+      <p id="groupError" class="error"></p>
+      <div class="row">
+        <button type="submit" id="groupCreateBtn">Create</button>
+        <button type="button" id="groupCancelBtn" class="secondary">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="/vendor/nacl.min.js"></script>
+  <script src="js/crypto/e2e.js"></script>
+  <script src="js/transport/wsClient.js"></script>
+  <script src="js/transport/sseClient.js"></script>
+  <script src="js/chatClient.js"></script>
+  <script src="js/groupsUi.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

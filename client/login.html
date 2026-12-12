@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- login.html (Student 4: page layout; the logic is in js/login.js by Student 3) -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Chat - Log in</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="login-page">
+  <form id="loginForm" class="card login-card" autocomplete="on">
+    <h1>CSEN 503 Chat</h1>
+    <p class="muted">Log in, or create a new account.</p>
+
+    <label>Username
+      <input id="username" name="username" autocapitalize="none" autocorrect="off" spellcheck="false"
+             placeholder="e.g. ali" required minlength="3" maxlength="20" />
+    </label>
+
+    <label>Password
+      <input id="password" name="password" type="password" required minlength="4" />
+    </label>
+
+    <label>Application-layer protocol
+      <select id="protocol">
+        <option value="ws">Protocol A - WebSocket (JSON frames)</option>
+        <option value="sse">Protocol B - SSE + HTTP POST</option>
+      </select>
+    </label>
+
+    <p id="loginError" class="error" role="alert"></p>
+
+    <div class="row">
+      <button type="submit" id="loginBtn">Log in</button>
+      <button type="button" id="registerBtn" class="secondary">Register</button>
+    </div>
+    <p class="muted small"><a href="dashboard.html">Server dashboard</a></p>
+  </form>
+
+  <script src="/vendor/nacl.min.js"></script>
+  <script src="js/crypto/e2e.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
